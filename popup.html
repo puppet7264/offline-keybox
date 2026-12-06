@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>离线钥匙箱</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><div class="mark">钥</div><div><h1>离线钥匙箱</h1><p id="origin" class="muted">读取当前网站…</p></div><button id="lock" class="quiet hidden" type="button">锁定</button></header>
+  <main>
+    <section id="setup" class="hidden">
+      <h2>创建本地保险库</h2><p class="hint">设一个独立的主密码。忘记后无法恢复；请另行保管保险库备份。</p>
+      <label>主密码<input id="new-master" type="password" autocomplete="new-password" minlength="12" placeholder="至少 12 个字符"></label>
+      <label>再次输入<input id="confirm-master" type="password" autocomplete="new-password" minlength="12"></label>
+      <button id="create-vault" class="primary">创建保险库</button>
+    </section>
+    <section id="unlock" class="hidden">
+      <h2>解锁保险库</h2><label>主密码<input id="master" type="password" autocomplete="current-password"></label>
+      <button id="unlock-vault" class="primary">解锁</button>
+    </section>
+    <section id="app" class="hidden">
+      <div class="section-head"><h2>此网站的登录项</h2><button id="add-toggle" class="small">＋ 添加</button></div>
+      <p class="hint">只匹配完全相同的网站来源（协议、域名和端口）；填充需你逐项点击确认。</p>
+      <div id="entries" class="entries"></div>
+      <form id="add-form" class="hidden">
+        <label>名称<input id="entry-title" maxlength="80" placeholder="例如：个人邮箱" required></label>
+        <label>用户名 / 邮箱<input id="entry-user" autocomplete="off" maxlength="256" required></label>
+        <label>密码<input id="entry-pass" type="password" autocomplete="new-password" maxlength="4096" required></label>
+        <div class="buttons"><button type="button" id="cancel-add" class="quiet">取消</button><button class="primary">保存到本地</button></div>
+      </form>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <footer>加密保存在本机 · 不同步 · 不联网</footer>
+  <script type="module" src="popup.js"></script>
+</body></html>
